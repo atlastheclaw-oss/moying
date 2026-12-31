@@ -50,7 +50,11 @@ Wide establishing view through the cafe window. A beautiful little 24-hour cafe 
 
 ### [15](15.webp)
 
-In a night cafe in Xi'an, warm amber coffee steam and muted cyan exterior. Seen from above, a man's hand tightly gripping the edge of a worn notebook on an old desk. Inside lies a single weathered yellow sheet from an archaeological report, with a delicate technical line drawing of a cracked Chinese bronze fragment and topographic contour markings. Spotlight on its beautiful clearly handwritten ink signature "林深" with the date "1987" below. Only those two Chinese characters and this date. Black ink on ivory, haunted, close-up, dark corners.
+In a night cafe in Xi'an, warm amber coffee steam and muted cyan exterior. Seen from above, a man's hand tightly gripping the edge of a worn notebook on an old desk. Inside lies a single weathered yellow sheet from an archaeological report, with a delicate technical line drawing of a cracked Chinese bronze fragment and topographic contour markings. Spotlight on its beautiful clearly handwritten ink signature "林深" with the date "2006" below. Only those two Chinese characters and this date. Black ink on ivory, haunted, close-up, dark corners.
+
+**年份校订提示词**
+
+Use case: text-localization. Edit the supplied illustration for a chronology correction in a Chinese graphic novel. The input image is the exact edit target. Change ONLY the four handwritten digits under the underlined Chinese signature 林深 in the bottom right corner of the open notebook page to the year “2006” (four digits 2, 0, 0, 6, without any punctuation or extra text). Erase the previous four digits completely. Match the existing slanted black ink handwriting, scale, paper texture, and perspective. The new year must be legible. Preserve every other detail including any Chinese text, faces, clothing, hands, lighting, borders, colors, and layout. Do not add or crop anything, retain the full wide landscape 16:9 frame.
 
 ### [16](16.webp)
 
@@ -62,7 +66,11 @@ Unsettling frozen moment at the Xi'an Drum Tower, just before sunrise. A recedin
 
 ### [19](19.webp)
 
-Extreme close-up of one worn loose vintage paper snapshot resting at an angle on a dark laboratory desk, an adult thumb holding the rough edge. The content of the yellowed sepia photograph: exactly three adult Chinese men posing shoulder to shoulder and facing the photographer in 1987 at the mouth of a cave in the Qinling mountains, canvas jackets and dust. The man in the middle is a scholarly archaeologist wearing a light cotton shirt with a small pen in his chest pocket, the younger stocky man to the left wears glasses, on the right an older man with a broad face. Chinese excavation tents in background. Authentic vintage fading and dust. On cream blank photo border in black handwriting ONLY "1987" and no other words. Cold futuristic blue rim light on the sepia photograph.
+Extreme close-up of one worn loose vintage paper snapshot resting at an angle on a dark laboratory desk, an adult thumb holding the rough edge. The content of the yellowed sepia photograph: exactly three adult Chinese men posing shoulder to shoulder and facing the photographer in 2026 at the mouth of a cave in the Qinling mountains, canvas jackets and dust. The man in the middle is a scholarly archaeologist wearing a light cotton shirt with a small pen in his chest pocket, the younger stocky man to the left wears glasses, on the right an older man with a broad face. Chinese excavation tents in background. Authentic vintage fading and dust. On cream blank photo border in black handwriting ONLY "2026" and no other words. Cold futuristic blue rim light on the sepia photograph.
+
+**年份校订提示词**
+
+Use case: text-localization. Edit the supplied illustration for a chronology correction in a Chinese graphic novel. The input image is the exact edit target. Change ONLY the four handwritten digits on the lower right cream-colored white border of the vintage group photograph to the year “2026” (four digits 2, 0, 2, 6, without any punctuation or extra text). Erase the previous four digits completely. Match the existing slanted black ink handwriting, scale, paper texture, and perspective. The new year must be legible. Preserve every other detail including any Chinese text, faces, clothing, hands, lighting, borders, colors, and layout. Do not add or crop anything, retain the full wide landscape 16:9 frame.
 
 ### [20](20.webp)
 
