@@ -2,7 +2,7 @@
 // 使用 Web Audio API 生成合成音效（无需外部音频文件）
 
 let audioCtx = null
-let isMuted = false
+let isMuted = true
 
 function getCtx() {
   if (!audioCtx) {
@@ -30,7 +30,7 @@ function playTone(freq, duration, type = 'sine', volume = 0.15) {
 }
 
 // 翻页音效
-export function playPageTurn() {
+function playPageTurn() {
   if (isMuted) return
   try {
     const ctx = getCtx()
@@ -54,7 +54,7 @@ export function playPageTurn() {
 }
 
 // 氛围音效（根据场景 mood）
-export function playAmbient(mood) {
+function playAmbient(mood) {
   if (isMuted) return
   const moods = {
     oppressive: () => playTone(55, 2, 'sine', 0.08),
@@ -73,28 +73,22 @@ export function playAmbient(mood) {
 }
 
 // 点击音效
-export function playClick() {
+function playClick() {
   playTone(800, 0.08, 'sine', 0.1)
 }
 
-// 警告音效
-export function playWarning() {
-  playTone(440, 0.2, 'square', 0.1)
-  setTimeout(() => playTone(440, 0.2, 'square', 0.1), 300)
-}
-
 // 切换静音
-export function toggleMute() {
+function toggleMute() {
   isMuted = !isMuted
-  return isMuted
-}
-
-export function getMuted() {
+  if (isMuted && audioCtx) {
+    audioCtx.close().catch(() => {})
+    audioCtx = null
+  }
   return isMuted
 }
 
 // 初始化音频上下文（需要用户交互触发）
-export function initAudio() {
+function initAudio() {
   try {
     getCtx()
     if (audioCtx.state === 'suspended') {

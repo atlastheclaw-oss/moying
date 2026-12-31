@@ -1,106 +1,100 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>墨影重叠 — 互动网页漫画</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>墨</text></svg>">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>墨影重叠 · 互动插图小说</title>
+  <meta name="description" content="2046 年，西安。一枚青铜碎片，让林墨听见了两千年前的敲门声。阅读《墨影重叠》全文与六十幅赛博水墨插图。">
+  <meta name="theme-color" content="#09141b">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/book.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/effects.js"></script>
+  <script defer src="js/app.js"></script>
 </head>
 <body>
-  <!-- 加载画面 -->
-  <div id="loader" class="loader">
-    <div class="loader-inner">
-      <div class="loader-symbol">
-        <svg viewBox="0 0 100 100" width="80" height="80">
-          <circle cx="50" cy="50" r="45" fill="none" stroke="#4a9eff" stroke-width="0.5" opacity="0.3"/>
-          <circle cx="50" cy="50" r="35" fill="none" stroke="#4a9eff" stroke-width="0.5" opacity="0.4"/>
-          <circle cx="50" cy="50" r="25" fill="none" stroke="#4a9eff" stroke-width="0.5" opacity="0.5"/>
-          <circle cx="50" cy="50" r="15" fill="none" stroke="#4a9eff" stroke-width="0.5" opacity="0.6"/>
-          <circle cx="50" cy="50" r="5" fill="#4a9eff" opacity="0.8">
-            <animate attributeName="r" values="3;6;3" dur="2s" repeatCount="indefinite"/>
-          </circle>
-        </svg>
-      </div>
-      <p class="loader-text">墨影重叠</p>
-      <p class="loader-sub">加载中...</p>
-    </div>
-  </div>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+    <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m-6 0 6-6"/></symbol>
+    <symbol id="wide" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
+    <symbol id="narrow" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h20m-7-7 7 7-7 7"/></symbol>
+    <symbol id="panels" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="M11 4L8 20m2-8h12"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-2v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2zm0 0v15"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6 10h8M10 6v8"/></symbol>
+  </svg>
 
-  <!-- 主容器 -->
-  <div id="app" class="app hidden">
-    <!-- 顶部导航 -->
-    <header class="header">
-      <button class="btn-icon" id="btn-home" title="回到封面">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9"/><path d="M5 10v10a1 1 0 001 1h3m10-11v10a1 1 0 01-1 1h-3m-4 0v-6a1 1 0 011-1h2a1 1 0 011 1v6"/></svg>
+  <header class="toolbar">
+    <div class="identity">
+      <button id="btn-home" title="回到封面" aria-label="回到封面">
+        <img src="assets/mark.svg" width="38" height="38" alt="">
+        <span>墨影重叠</span>
       </button>
-      <div class="header-center">
-        <span class="stage-name" id="stage-name">惊蛰</span>
-        <span class="scene-counter" id="scene-counter">1 / 60</span>
-      </div>
-      <button class="btn-icon" id="btn-toc" title="目录">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      </button>
-    </header>
-
-    <!-- 进度条 -->
-    <div class="progress-bar">
-      <div class="progress-fill" id="progress-fill"></div>
-      <div class="progress-markers" id="progress-markers"></div>
+      <span class="cover-only edition">互动插图小说</span>
+      <span class="reader-only" id="stage-name"></span>
     </div>
+    <nav class="tools" aria-label="阅读工具">
+      <button id="mode" class="reader-only"><svg><use href="#panels"/></svg><span>分镜</span></button>
+      <button id="font-size" class="reader-only" title="调整字号" aria-label="调整字号">Aa</button>
+      <button id="btn-audio" title="开启音效" aria-label="开启音效" aria-pressed="false"><svg><use href="#muted"/></svg></button>
+      <button id="fullscreen" title="全屏" aria-label="全屏"><svg><use href="#wide"/></svg></button>
+      <button id="btn-toc" aria-haspopup="dialog"><svg><use href="#list"/></svg>目录</button>
+    </nav>
+  </header>
 
-    <!-- 漫画主体 -->
-    <main class="comic-stage" id="comic-stage">
-      <!-- 场景图片 -->
-      <div class="scene-image-wrapper">
-        <img id="scene-image" class="scene-image" src="" alt="" loading="lazy">
-        <!-- 粒子画布 -->
-        <canvas id="particle-canvas" class="particle-canvas"></canvas>
-        <!-- 水墨过渡遮罩 -->
-        <div class="ink-transition" id="ink-transition"></div>
+  <main id="cover">
+    <img class="landscape" src="assets/edition/cover.webp" alt="西安夜色中，林墨站在城墙上眺望云端的青铜同心环。" fetchpriority="high">
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+    <div class="cover-copy">
+      <p class="date"><span class="flourish"></span>公元 2046 年<i></i>西安</p>
+      <h1><img src="assets/edition/title.webp" alt="墨影重叠" width="2172" height="724" fetchpriority="high"></h1>
+      <p class="tagline">他们不是在回溯历史。<br>他们是在唤醒幽灵。</p>
+      <div class="actions">
+        <button id="start" class="primary"><span>开始阅读</span><svg><use href="#arrow"/></svg></button>
+        <button id="digest"><svg><use href="#panels"/></svg>分镜速读</button>
       </div>
+    </div>
+    <nav id="chapters" aria-label="跳转到篇章"></nav>
+    <noscript><a href="墨影重叠.md">打开 Markdown 插图本</a></noscript>
+  </main>
 
-      <!-- 叙事文字 -->
-      <div class="narration-panel" id="narration-panel">
-        <div class="narration-text" id="narration-text"></div>
-      </div>
-
-      <!-- 对话气泡 -->
-      <div class="dialogue-area" id="dialogue-area"></div>
-
-      <!-- 场景标题 -->
-      <div class="scene-title-overlay" id="scene-title-overlay">
-        <span class="scene-title-text" id="scene-title-text"></span>
-      </div>
-    </main>
-
-    <!-- 底部控制 -->
+  <main id="reader" hidden>
+    <div class="spread">
+      <aside id="art" aria-label="当前插图">
+        <button id="open-art" aria-label="放大插图" aria-haspopup="dialog">
+          <img id="scene-image" alt="">
+          <span><svg><use href="#zoom"/></svg></span>
+        </button>
+        <div class="caption"><span id="plate-number"></span><span class="flourish"></span><span id="plate-title"></span></div>
+      </aside>
+      <article id="story" aria-label="小说正文" tabindex="0"></article>
+    </div>
     <footer class="controls">
-      <button class="btn-nav btn-prev" id="btn-prev" title="上一页">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
-      </button>
-      <div class="chapter-dots" id="chapter-dots"></div>
-      <button class="btn-nav btn-next" id="btn-next" title="下一页">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 6 15 12 9 18"/></svg>
-      </button>
-    </footer>
-
-    <!-- 目录面板 -->
-    <div class="toc-panel hidden" id="toc-panel">
-      <div class="toc-header">
-        <h2>目录</h2>
-        <button class="btn-icon" id="btn-toc-close">&times;</button>
+      <button id="btn-prev" aria-label="上一幕"><svg class="back"><use href="#arrow"/></svg><span>上一幕</span></button>
+      <div class="progress">
+        <span id="scene-counter"></span>
+        <input id="seek" type="range" min="1" value="1" aria-label="场景进度">
+        <span id="scene-total"></span>
       </div>
-      <div class="toc-content" id="toc-content"></div>
+      <button id="btn-next" aria-label="下一幕"><span>下一幕</span><svg><use href="#arrow"/></svg></button>
+    </footer>
+  </main>
+
+  <dialog id="toc" aria-labelledby="toc-title">
+    <div class="dialog-head"><h2 id="toc-title">目录</h2><button data-close aria-label="关闭目录"><svg><use href="#x"/></svg></button></div>
+    <div id="toc-content"></div>
+  </dialog>
+  <dialog id="gallery" aria-label="插图大图">
+    <button class="close-art" data-close aria-label="关闭大图"><svg><use href="#x"/></svg></button>
+    <img id="large-image" alt="">
+    <div class="gallery-nav">
+      <button id="art-prev" aria-label="上一幅"><svg class="back"><use href="#arrow"/></svg></button>
+      <span id="art-title"></span>
+      <button id="art-next" aria-label="下一幅"><svg><use href="#arrow"/></svg></button>
     </div>
-
-    <!-- 音频控制 -->
-    <button class="btn-audio" id="btn-audio" title="音效开关">
-      <svg id="audio-icon-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 010 14.14"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg>
-      <svg id="audio-icon-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-    </button>
-  </div>
-
-  <script type="module" src="js/app.js"></script>
+  </dialog>
 </body>
 </html>

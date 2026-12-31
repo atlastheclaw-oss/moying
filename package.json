@@ -1,0 +1,10 @@
+{
+  "name": "moying",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "offline": "npm run build && node scripts/offline.mjs",
+    "test": "node --check scripts/offline.mjs && node --check js/app.js && node --check js/effects.js && node --check js/audio.js && node scripts/build.mjs --check"
+  }
+}
